@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Login — Dashboard</title>
+<link
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+  rel="stylesheet"
+/>
+
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+/>
+
+<style>
+  body{
+  font-family: "Poppins", system-ui, Arial, sans-serif;
+}
+
+body{
+  min-height:100vh;
+
+  /* 🎨 new soft gradient */
+background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%) !important;
+
+
+
+  color:black;
+  display:flex;
+  flex-direction:column;
+  
+}
+
+header{
+  
+  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(180deg, #1f2937, #111827) !important;
+  color: #f9fafb !important;
+}
+
+.wrapper{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:60px;
+  width:100%;
+  max-width:1200px;
+  margin:auto;
+}
+
+.content{
+  max-width:520px;
+  padding-left:40px;  
+}
+
+.content h1{
+  font-size:49px;
+  font-weight:900;
+  margin-bottom:6px;
+  color:black;
+}
+
+.content .tagline{
+  color:black;
+  font-size:15px;
+  margin-bottom:20px;
+}
+
+.content li{
+  font-size:18px;
+  display:flex;
+  gap:12px;
+  margin-bottom:10px;
+  color:black;
+}
+
+.bullet-icon{
+  color:#2563eb;
+  font-weight:900;
+}
+
+/* 🎨 new card color */
+.box{
+  width:420px;
+  background:#ffffff;
+  border:1px solid #e5e7eb;
+  border-radius:18px;
+  padding:24px;
+  min-height:380px;
+  transition:height .25s ease, min-height .25s ease;
+  box-shadow:0 10px 24px rgba(0,0,0,.06);
+}
+
+/* Google button stays same */
+.google-btn{
+  width:100%;
+  height:44px;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+  background:white;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:8px;
+}
+
+input.form-control{
+  background:#f9fafb;
+  border:1px solid #d1d5db;
+  color:#333;
+}
+
+input.form-control:focus{
+  border-color:#2563eb;
+  box-shadow:0 0 0 2px rgba(37,99,235,.25);
+}
+
+.toggle-link{
+  color:#2563eb;
+  cursor:pointer;
+  font-size:14px;
+}
+.toggle-link:hover{
+  text-decoration:underline;
+}
+
+.error-text{
+  color:#dc2626;
+  font-size:13px;
+  margin-top:4px;
+  display:none;
+}
+
+/* 🎨 light footer */
+footer{
+  border-top: 1px solid #e5e7eb;
+  background: #1f2937 !important;
+  color: #e5e7eb !important;
+  text-align:center;
+  padding:10px 0;
+  font-size:14px;
+}
+.brand-title{
+  white-space: nowrap;
+  font-weight: 900!important;
+}
+
+.brand-creator{
+  color: #ffffff;
+}
+
+.brand-pulse{
+  color:  #facc15;
+  text-shadow: 0 0 10px rgba(255,255,255,.25);
+}
+.brand-heart{
+  color:#f43f5e;          /* nice rose red */
+  font-size: 26px;        /* bigger than text */
+       /* small spacing */
+  line-height: 1;
+}
+</style>
+</head>
+
+<body class="auth-page">
+
+<header class="py-3" style="max-height:65px;">
+  <div class="container d-flex justify-content-between align-items-center">
+    <h4 class="brand-title">
+  <span class="brand-creator">Creator</span>
+  <span class="brand-pulse">Pulse</span>
+  <span class="brand-heart">	&#10084;</span>
+</h4>
+    <span class="text-secondary small" style="color: white !important;">Dont Fear, Secure login!!</span>
+  </div>
+</header>
+
+<div class="wrapper">
+
+  <div class="content">
+    <h1>Welcome back 👋</h1>
+
+    <div class="tagline">
+      Sign in to unlock detailed insights and powerful growth tools.
+    </div>
+
+    <ul>
+      <li><span class="bullet-icon">✔</span> Analyze channel & video performance</li>
+      <li><span class="bullet-icon">✔</span> Track growth, watch time & engagement</li>
+      <li><span class="bullet-icon">✔</span> Get improvement suggestions</li>
+      <li><span class="bullet-icon">✔</span> Compare with competitor channels</li>
+    </ul>
+  </div>
+
+  <div class="box" id="authBox">
+
+    <button class="google-btn" onclick="location.href='/google-login'">
+
+      <img src="https://developers.google.com/identity/images/g-logo.png" width="20">
+      Sign in with Google
+    </button>
+
+    <div class="text-center text-secondary mb-2">OR</div>
+
+    <div id="alertBox"
+     style="display:none;"
+     class="mt-2 p-2 rounded small">
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+      <h5 class="fw-bold mb-2">Login</h5>
+
+      <form method="POST" action="/local-login">
+
+        <label>Email</label>
+        <input class="form-control mb-2" name="email" required>
+
+        <label>Password</label>
+        <input type="password" class="form-control" name="password" required>
+
+        <button class="btn btn-primary w-100 mt-3">Login</button>
+      </form>
+
+      <p class="mt-3 text-secondary">
+        Don’t have an account?
+        <span class="toggle-link" onclick="showSignup()">Create one</span>
+      </p>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signupForm" style="display:none;">
+      <h5 class="fw-bold mb-2">Create Account</h5>
+
+      <form method="POST" action="/local-signup" onsubmit="return validateSignup()">
+
+        <label>Email</label>
+        <input id="signupEmail" class="form-control mb-2" name="email" required>
+
+        <label>Password</label>
+        <input id="signupPass" type="password" class="form-control" name="password" required>
+
+        <label class="mt-2">Confirm Password</label>
+        <input id="signupConfirm" type="password" class="form-control" required>
+
+        <div id="passError" class="error-text">
+          Passwords do not match.
+        </div>
+
+        <button class="btn btn-success w-100 mt-3">Sign up</button>
+      </form>
+
+      <p class="mt-3 text-secondary">
+        Already have an account?
+        <span class="toggle-link" onclick="showLogin()">Login here</span>
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  © <span id="year"></span> Anil Bitragunta — All Rights Reserved
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const authBox = document.getElementById("authBox");
+
+function showSignup(){
+  document.getElementById("loginForm").style.display = "none";
+  document.getElementById("signupForm").style.display = "block";
+  authBox.style.minHeight = "460px";
+}
+
+function showLogin(){
+  document.getElementById("signupForm").style.display = "none";
+  document.getElementById("loginForm").style.display = "block";
+  authBox.style.minHeight = "380px";
+}
+
+function validateSignup(){
+  const email = document.getElementById("signupEmail").value.trim();
+  const pass = document.getElementById("signupPass").value.trim();
+  const confirm = document.getElementById("signupConfirm").value.trim();
+  const errorBox = document.getElementById("passError");
+
+  if (!email || !pass || !confirm) {
+    alert("All fields are required");
+    return false;
+  }
+
+  if (pass !== confirm) {
+    errorBox.style.display = "block";
+    return false;
+  }
+
+  errorBox.style.display = "none";
+  return true;
+}
+
+const alertBox = document.getElementById("alertBox");
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("error")) {
+  alertBox.style.display = "block";
+  alertBox.style.background = "#fee2e2";
+  alertBox.style.color = "#7f1d1d";
+  alertBox.innerText = params.get("error");
+}
+
+if (params.get("success")) {
+  alertBox.style.display = "block";
+  alertBox.style.background = "#dcfce7";
+  alertBox.style.color = "#064e3b";
+  alertBox.innerText = params.get("success");
+}
+
+if (params.get("error") || params.get("success")) {
+  window.history.replaceState({}, document.title, window.location.pathname);
+}
+</script>
+
+</body>
+</html>

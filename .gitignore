@@ -1,0 +1,12 @@
+# Secrets
+app_secrets/
+secrets.py
+users.json
+
+# OS / Python artifacts
+__pycache__/
+*.pyc
+.env
+
+# Editor
+.vscode/

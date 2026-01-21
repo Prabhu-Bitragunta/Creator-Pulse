@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Blogs — Creator Pulse</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="/static/css/variables.css">
+<link rel="stylesheet" href="/static/css/layout.css">
+<link rel="stylesheet" href="/static/css/components.css">
+
+<style>
+/* ===== BLOG PAGE BACKGROUND ===== */
+.blog-page{
+  background: linear-gradient(
+    180deg,
+    #f8fafc 0%,
+    #eef2ff 45%,
+    #ffffff 100%
+  );
+}
+
+/* ===== BLOG LAYOUT ===== */
+.blog-wrap{
+  max-width: 900px;
+  margin: 50px auto 70px;
+  padding: 0 16px;
+}
+/* ===== BLOG CARDS — blue glass + gold border ===== */
+.blog-card{
+  background: linear-gradient(
+    160deg,
+    rgba(15, 23, 42, 0.92),
+    rgba(2, 6, 23, 0.95)
+  );
+
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 22px;
+
+  border: 4px solid rgba(250,204,21,0.65);
+
+  box-shadow:
+    inset 0 0 12px rgba(255,255,255,.02),
+    0 14px 26px rgba(0,0,0,.6);
+
+  backdrop-filter: blur(6px);
+}
+
+.blog-card h4{
+  color: #facc15;   /* gold */
+  font-weight: 700;
+}
+
+
+.blog-card p{
+  color: #cbd5f5;
+  line-height: 1.7;
+}
+
+.brand-title{
+  white-space: nowrap;
+  font-weight: 900!important;
+}
+
+.brand-creator{
+  color: #ffffff;
+}
+
+.brand-pulse{
+  color:  #facc15;
+  text-shadow: 0 0 10px rgba(255,255,255,.25);
+}
+/* ===== FIXED HEADER ===== */
+header{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:70px;
+  background:linear-gradient(180deg,#1f2937,#111827);
+  z-index:1000;
+}
+.header-inner{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+}
+body{ padding-top:70px; }
+
+.brand-heart{
+  color:#f43f5e;          /* nice rose red */
+  font-size: 26px;        /* bigger than text */
+       /* small spacing */
+  line-height: 1;
+}
+
+</style>
+</head>
+
+<body class="blog-page">
+
+<!-- ===== SAME HEADER ===== -->
+<header>
+  <div class="header-inner d-flex justify-content-between align-items-center">
+    <h4 class="brand-title ms-4" style="margin-left: 40px;">
+      <span class="brand-creator">Creator</span>
+      <span class="brand-pulse">Pulse</span>
+      <span class="brand-heart">&#10084;</span>
+    </h4>
+
+    <a href="/" class="btn btn-outline-secondary btn-sm me-4">
+      ← Back to Dashboard
+    </a>
+  </div>
+</header>
+
+<!-- ===== BLOG CONTENT ===== -->
+<div class="blog-wrap">
+
+  <h2 class="fw-bold mb-2">YouTube Growth Blogs</h2>
+  <p class="text-secondary mb-4">
+    Practical strategies to grow views, subscribers, and revenue using analytics.
+  </p>
+
+  <!-- Article 1 -->
+  <div class="blog-card">
+    <h4>How To Get More Views on YouTube?</h4>
+    <p>
+      To get more views on YouTube, focus on strong titles, clear thumbnails,
+      and consistent uploads. Analyze which videos perform best and replicate
+      their format, length, and posting time. Data-driven improvements always
+      outperform guesswork.
+    </p>
+  </div>
+
+  <!-- Article 2 -->
+  <div class="blog-card">
+    <h4>How to Get More YouTube Subscribers?</h4>
+    <p>
+      Subscribers grow when viewers trust your content. Maintain a clear niche,
+      deliver value in the first 10 seconds, and encourage viewers to subscribe
+      naturally. Channels with high engagement convert viewers into subscribers
+      faster.
+    </p>
+  </div>
+
+  <!-- Article 3 -->
+  <div class="blog-card">
+    <h4>How To Make Money on YouTube?</h4>
+    <p>
+      Monetization goes beyond ads. Use sponsorships, affiliate links, memberships,
+      and digital products. Analyze which videos attract loyal audiences and
+      build monetization strategies around those topics.
+    </p>
+  </div>
+
+  <!-- Article 4 -->
+  <div class="blog-card">
+    <h4>Why Engagement Rate Matters More Than Views?</h4>
+    <p>
+      High views with low engagement signal weak audience interest. Likes, comments,
+      and watch time help YouTube recommend your videos more often. Improving
+      engagement increases long-term channel growth.
+    </p>
+  </div>
+
+  <!-- Article 5 -->
+  <div class="blog-card">
+    <h4>How Competitor Analysis Helps You Grow ?</h4>
+    <p>
+      Studying competitor channels helps you identify content gaps, trending topics,
+      and successful formats. Compare growth patterns, thumbnails, and engagement
+      to refine your own strategy and stay competitive.
+    </p>
+  </div>
+
+</div>
+
+<!-- ===== SAME FOOTER ===== -->
+<footer>
+  © <span id="year"></span> Anil Bitragunta — All Rights Reserved
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>

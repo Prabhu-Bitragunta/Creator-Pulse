@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YouTube Analytics — Landing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+</noscript>
+
+<link rel="preload"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'">
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<link rel="stylesheet" href="/static/css/variables.css">
+<link rel="stylesheet" href="/static/css/layout.css">
+<link rel="stylesheet" href="/static/css/components.css">
+
+
+
+<style>
+  
+ /* main{
+  background:
+    radial-gradient(60% 50% at 25% 25%, rgba(239,68,68,.28), transparent),
+    radial-gradient(60% 50% at 80% 70%, rgba(59,130,246,.28), transparent),
+    linear-gradient(180deg, #0f172a, #0b1120) !important;
+} */
+/* main{
+  background:
+    radial-gradient(45% 35% at 20% 30%, rgba(168,85,247,.30), transparent),
+    radial-gradient(45% 35% at 80% 80%, rgba(236,72,153,.28), transparent),
+    linear-gradient(180deg, #0f172a, #05010e) !important;
+} */ 
+main{
+  background:
+    
+    linear-gradient(180deg, #1ca0c4, #9e2ea4) !important;
+}
+
+body{
+  margin: 0;
+}
+
+main{
+  padding-top: 6px;   /* reduce space before hero */
+}
+
+.hero{
+  color: #e5e7eb;
+}
+.hero{ 
+  border-radius: 18px;
+  backdrop-filter: blur(4px);
+  margin-bottom: 30px!important;
+}
+.hero{
+  padding: 20px 20px 30px;
+  min-height: auto;
+}
+
+
+
+.hero h1{
+  color: black!important;
+}
+
+.hero p, .hero li{
+  color: #cbd5e1;
+}
+
+
+
+
+/* LANDING PAGE NAV */
+/* header background only — NOT behind nav links */
+header{
+  background: linear-gradient(180deg, #1f2937, #111827) !important;
+}
+
+/* dropdown items only */
+.dropdown-item{
+  background: transparent !important;
+}
+
+
+.landing-page nav a {
+  color: white !important;
+  font-weight: 450;
+}
+
+.landing-page nav a:hover {
+  color: yellow !important;
+}
+
+.dropdown-menu{
+  background: linear-gradient(180deg, #1f2937, #111827) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border: 1px solid #374151;     /* soft outline like header */
+  
+}
+/* SAME HOVER AS HEADER — NO UNDERLINE */
+
+.dropdown-item:hover{
+  background: transparent !important;   /* no dark highlight */
+  color: yellow !important;             /* same as header hover */
+  text-decoration: none !important;     /* remove underline */
+}
+/* CENTER NAV + EVEN SPACING */
+
+.nav-bar-custom a,
+.nav-bar-custom .dropdown {
+  margin: 0 14px;          /* space between items */
+}
+
+/* REMOVE CURVED / ROUNDED NAV BACKGROUND */
+
+nav {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.nav-bar-custom{
+  background: transparent !important;
+}
+header .container-fluid{
+  border-radius: 0 !important;
+}
+/* --- PERFECT HEADER ALIGNMENT POLISH --- */
+
+/* give left + right equal breathing space */
+header .container-fluid{
+  padding-left: 28px !important;
+  padding-right: 28px !important;
+}
+
+/* align nav + login perfectly on the same baseline */
+.nav-bar-custom{
+  align-items: center !important;
+}
+
+/* tiny adjustment so logo visually aligns to text baseline */
+header h4{
+  margin-top: 2px;
+  
+}
+
+
+
+/* REMOVE BORDER + RADIUS ONLY FROM NAV ITEMS */
+
+.nav-bar-custom {
+  border: none !important;
+  border-radius: 0 !important;
+}
+/* ========= CLEAN HEADER LAYOUT ========= */
+
+/* 3 column grid layout */
+header .container-fluid{
+  display: grid !important;
+  grid-template-columns: 220px 1fr 140px;
+  align-items: center;
+}
+
+/* center nav properly */
+.nav-bar-custom{
+  justify-content: center !important;
+  gap: 28px !important;
+}
+
+/* remove any strange backgrounds */
+header nav{
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* clean menu look */
+.nav-bar-custom a,
+.nav-bar-custom .dropdown-toggle{
+  color: #ffffff !important;
+  font-weight: 0;
+  text-decoration: none !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+/* hover */
+.nav-bar-custom a:hover,
+.nav-bar-custom .dropdown-toggle:hover{
+  color: yellow !important;
+}
+/* ===== SLIMMER HEADER ===== */
+
+header .container-fluid{
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+/* tighten nav links vertically */
+.nav-bar-custom a,
+.nav-bar-custom .dropdown-toggle{
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+/* shrink login button slightly */
+header .btn-primary{
+  padding: 6px 20px !important;
+  font-size: 14px !important;
+}
+header h4{
+  white-space: nowrap;
+  margin: 0;
+}
+ header .container-fluid{
+  padding: 15px 50px !important;
+}
+.hero li {
+  font-size: 17px;      /* bigger text */
+  font-weight: 500;     /* medium bold for readability */
+}
+
+
+/* CLEAN + PREMIUM STYLE */
+.brand-title{
+  white-space: nowrap;
+  font-weight: 900!important;
+}
+
+.brand-creator{
+  color: #ffffff;
+}
+
+.brand-pulse{
+  color:  #facc15;
+  text-shadow: 0 0 10px rgba(255,255,255,.25);
+}
+.brand-heart{
+  color:#f43f5e;          /* nice rose red */
+  font-size: 26px;        /* bigger than text */
+       /* small spacing */
+  line-height: 1;
+}
+
+.chart-kpi-card{
+  background: linear-gradient(
+    160deg,
+    rgba(30, 58, 138, 0.35),
+    rgba(15, 23, 42, 0.85)
+  );
+
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+
+  border: 2px solid rgba(250, 204, 21, 0.75);
+  border-radius: 18px;
+  padding: 16px;
+
+    box-shadow:
+    0 10px 22px rgba(0,0,0,.45),
+    inset 0 0 12px rgba(255,255,255,.05);
+
+  color: #f9fafb;
+  height: 100%;
+  transition: all 0.35s ease;
+  position: relative;
+}
+.chart-kpi-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.12),
+    transparent
+  );
+  opacity: 0.35;
+  pointer-events: none;
+}
+.chart-kpi-card:hover{
+  transform: translateY(-6px);   /* no scale */
+  border-color: #fde047;
+  filter: drop-shadow(0 0 18px rgba(250,204,21,.45));
+}
+
+
+
+.chart-kpi-card{
+  will-change: transform;
+}
+
+.chart-kpi-card h5{
+  font-weight: 600;
+  color: #facc15;
+  margin-bottom: 6px;
+}
+
+.chart-kpi-card p{
+  font-size: 14px;
+  color: #e5e7eb;
+  margin: 0;
+}
+
+
+.chart-kpi-card h5{
+  font-weight: 600;
+  color: greenyellow;
+  margin-bottom: 6px;
+}
+
+.chart-kpi-card p{
+  font-size: 14px;
+  color: #e5e7eb;
+  margin: 0;
+}
+.card-list{
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+.card-list li{
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #e5e7eb;
+}
+.card-list li{
+  padding-left: 16px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+.card-list li::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 2px;
+  background: linear-gradient(90deg, #facc15, #fde047);
+  border-radius: 4px;
+  box-shadow: 0 0 6px rgba(250,204,21,.8);
+}
+
+#landingChannel{
+  border: 2px solid #000 !important;
+  transition: all 0.25s ease;
+}
+
+
+
+#landingChannel:focus{
+  border-color: #facc15 !important;
+  box-shadow:
+    0 0 0 3px rgba(250,204,21,0.45),
+    0 0 16px rgba(250,204,21,0.65);
+}
+.chart-kpi-card{
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chart-kpi-card{
+  text-align: center;
+}
+
+
+
+.card-list{
+  margin: 12px auto 0;
+  padding-left: 0;
+  text-align: left;        /* keep list natural */
+  width: fit-content;     /* shrink to content width */
+}
+
+
+
+
+
+
+</style>
+
+</head>
+
+<body class="landing-page">
+
+<header style="background:#ffffff;border-bottom:1px solid #e5e7eb;">
+  <div class="container-fluid w-100">
+
+
+
+    <!-- LEFT — NAME (pinned left) -->
+    <h4 class="brand-title" style="margin-left: auto;">
+  <span class="brand-creator">Creator</span>
+  <span class="brand-pulse">Pulse</span>
+  <span class="brand-heart">	&#10084;</span>
+</h4>
+
+
+    <!-- NAV — takes middle space -->
+   <nav class="nav-bar-custom d-flex flex-grow-1 justify-content-center align-items-center gap-4" style="box-shadow: none !important;">
+
+
+  <!-- visible links -->
+  <a href="/blogs" class="text-decoration-none text-secondary">Blogs</a>
+  <a href="/feature/daily-ideas" class="text-decoration-none text-secondary">Daily ideas</a>
+  <a href="/pricing" class="text-decoration-none text-secondary">Pricing</a>
+
+  <!-- dropdown -->
+  <div class="dropdown">
+    <a
+      class="text-decoration-none text-secondary dropdown-toggle"
+      href="#"
+      role="button"
+      data-bs-toggle="dropdown"
+      aria-expanded="false">
+      Explore More
+    </a>
+
+   <ul class="text-decoration-none dropdown-menu">
+  <li><a class="dropdown-item" href="/protected">Title Ideas</a></li>
+  <li><a class="dropdown-item" href="/protected">Content Assistant</a></li>
+  <li><a class="dropdown-item" href="/protected">Video Description</a></li>
+  <li><a class="dropdown-item" href="/protected">Channel Name Ideas</a></li>
+</ul>
+
+  </div>
+
+</nav>
+
+
+
+    <!-- RIGHT — LOGIN + SIGNUP (pinned right) -->
+    <div class="d-flex gap-2">
+      <a href="/login" class="btn btn-primary">Login</a>
+      
+    </div>
+
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Analyze any YouTube channel instantly</h1>
+
+    <p class="fs-5 mt-2">
+      Discover viewer behavior, track performance trends, compare competitors and uncover data-driven ideas to grow faster.
+    </p>
+    <ul class="list-unstyled mt-4" style="max-width:650px;margin:auto;">
+  <li class="mb-2">✔ Track views, growth and engagement trends</li>
+  <li class="mb-2">✔ Identify best & underperforming videos</li>
+  <li class="mb-2">✔ Get improvement suggestions and ideas</li>
+  <li class="mb-2">✔ Compare your channel with competitors</li>
+</ul>
+
+<div class="mt-4" style="max-width:700px;margin:auto;">
+ <div class="d-flex align-items-center justify-content-center mx-auto mt-4" style="max-width:650px;">
+
+ 
+<input
+  id="landingChannel"
+  class="form-control"
+  placeholder="Search channel name / handle / ID…" style="border:2px solid black;"
+/>
+
+  <button class="btn btn-primary ms-2" onclick="analyzeFromLanding()">
+  Analyze
+</button>
+
+
+</div>
+
+</div>
+
+
+
+  </section><section class="container pt-0 pb-3">
+
+  <div class="row g-5 justify-content-center">
+
+    <div class="col-lg-4 col-md-4 col-sm-12">
+      <div class="chart-kpi-card">
+        <h5>📊 Deep Analytics</h5>
+        <ul class="card-list">
+          <li>Track views & engagement</li>
+          <li>Monitor growth trends</li>
+          <li>Find top-performing videos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-4 col-sm-12">
+      <div class="chart-kpi-card">
+        <h5>⚔️ Competitor Compare</h5>
+        <ul class="card-list">
+          <li>Side-by-side channel stats</li>
+          <li>Spot winning strategies</li>
+          <li>Identify content gaps</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-4 col-sm-12">
+      <div class="chart-kpi-card">
+        <h5>💡 Smart Suggestions</h5>
+        <ul class="card-list">
+          <li>AI title improvements</li>
+          <li>Content optimization tips</li>
+          <li>Growth-focused ideas</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer position="bottom">
+  © <span id="year"></span> Anil Bitragunta — All Rights Reserved
+</footer>
+
+
+<script>
+function analyzeFromLanding() {
+  const query = document.getElementById("landingChannel").value.trim();
+  if (!query) return;
+
+  localStorage.setItem("channel_query", query);
+  window.location.href = "/dashboard";
+}
+
+
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+
+
+<script>
+let currentUser = null;
+
+async function loadSession() {
+  try {
+    const res = await fetch("/session");
+    currentUser = await res.json();
+  } catch (e) {
+    currentUser = null;
+  }
+}
+
+loadSession();
+
+document.addEventListener("click", function (e) {
+  const link = e.target.closest("a");
+  if (!link) return;
+
+  const protectedRoutes = [
+    "/feature/ai-title",
+    "/feature/ai-content",
+    "/feature/ai-description",
+    "/feature/ai-channel-names",
+    "/dashboard/recommendations",
+    "/dashboard/compare"
+  ];
+
+  const href = link.getAttribute("href");
+
+  if (protectedRoutes.includes(href)) {
+  if (!currentUser || !currentUser.email) {
+
+    e.preventDefault();
+
+  
+      window.location.href = "/login?error=Please login to continue";
+    }
+  }
+}
+
+);
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --panel: #f1f5f9;
+
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --danger: #ef4444;
+
+  --border: #e5e7eb;
+  --shadow: 0 18px 35px rgba(0,0,0,.08);
+
+  --radius: 14px;
+}
+
+/* Dark mode removed — app now uses only the light theme variables above */
+
+html, body {
+  min-height: 100%;
+  background: linear-gradient(
+    180deg,
+    #f3f0ff 0%,
+    #f7fbff 40%,
+    #fff6f2 100%
+  );
+  color: var(--text);
+  font-family: "Inter", system-ui;
+}
+
+
+
+
+/* ================= GLOBAL APP LOOK ================= */
+
+body{
+  min-height:100vh;
+  background: linear-gradient(
+    180deg,
+    #f3f0ff 0%,
+    #f7fbff 40%,
+    #fff6f2 100%
+  );
+  color:#1f2937;
+  font-family: "Inter", system-ui;
+}
+
+/* HEADER */
+header{
+  background:#ffffff;
+  border-bottom:1px solid #e5e7eb;
+  box-shadow:0 10px 24px rgba(0,0,0,.06);
+}
+
+/* NAV */
+nav{
+  background:#ffffff;
+  border-top:1px solid #e5e7eb;
+  border-bottom:1px solid #e5e7eb;
+}
+
+nav a{
+  color:#6b7280;
+}
+
+nav a:hover{
+  color:#111827;
+}
+
+/* BUTTONS */
+.btn{
+  border-radius:10px !important;
+  font-weight:600;
+}
+
+.btn-primary{
+  background:#2563eb;
+  border:none;
+  box-shadow:0 10px 20px rgba(37,99,235,.25);
+}
+
+.btn-primary:hover{
+  background:#1e40af;
+}
+
+/* MAIN CARDS */
+.card{
+  background: linear-gradient(180deg, #ffffff, #f8f9ff) !important;
+  border:1px solid #e5e7eb !important;
+  border-radius:18px !important;
+  box-shadow:0 14px 30px rgba(0,0,0,.06);
+}
+
+
+
+
+/* CHART PANEL – BLACK ANALYTICS STYLE */
+.chart-box{
+  background:#0f172a;
+  border-radius:16px;
+  border:1px solid #1f2a44;
+  padding:14px;
+          /* lock size */
+  margin-top:18px;
+}
+.chart-box canvas{
+  height:100% !important;
+}
+
+
+
+/* RECOMMENDATIONS PANEL */
+#recommendations .list-group-item{
+  background:#0f0f0f;
+  border:1px solid #333;
+  color:#e5e7eb;
+  border-radius:10px;
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Pricing — YouTube Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/variables.css">
+<link rel="stylesheet" href="/static/css/layout.css">
+<link rel="stylesheet" href="/static/css/components.css">
+
+ <style>/* === IMPROVED PRICING CARD LOOK === */
+.pricing-page{
+  background: linear-gradient(
+    180deg,
+    #efe2c2 0%,
+    #e5d2a2 45%,
+    #f2e6c9 100%
+  )!important
+}
+
+/* ⭐ GOLD ULTIMATE PLAN */
+.pricing-page .col-md-4:nth-child(3) .pricing-card{
+  background: linear-gradient(180deg, #fff4cc, #ffd966, #fbbf24);
+  border: 1px solid #f5c000;
+  box-shadow: 0 24px 55px rgba(247, 180, 0, .25);
+}
+
+.pricing-card{
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  background: linear-gradient(180deg, #ffffff, #f1f5ff);
+  box-shadow: 0 15px 35px rgba(0,0,0,.08);
+  transition: .25s ease-in-out;
+}
+
+.pricing-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 28px 60px rgba(0,0,0,.16);
+  border-color: #c7d2fe;
+  background: linear-gradient(180deg, #f9fbff, #e8edff);
+}
+
+.pricing-page .col-md-4:nth-child(2) .pricing-card{
+  background: linear-gradient(180deg, #acd8eb, #4bb3e7);
+  border-color: #c7d2fe;
+}
+
+.pricing-card .btn-primary:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(59,130,246,.35);
+}
+.header-inner{
+  width: 100%;
+  height: 100%;
+  
+  display: flex;                 /* force flex */
+  justify-content: space-between;
+  align-items: center;           /* true vertical center */
+
+  padding: 0 30px;
+}
+header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  height: 70px;
+  padding: 6px 0;
+}
+footer{
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* match index title look */
+.app-title{
+  font-weight: 900;
+  font-size: 22px;
+  color: #ffffff;
+  letter-spacing: .3px;
+}
+/* CLEAN + PREMIUM STYLE */
+.brand-title{
+  white-space: nowrap;
+  font-weight: 900!important;
+}
+
+.brand-creator{
+  color: #ffffff;
+}
+
+.brand-pulse{
+  color:  #facc15;
+  text-shadow: 0 0 10px rgba(255,255,255,.25);
+}
+.brand-heart{
+  color:#f43f5e;          /* nice rose red */
+  font-size: 26px;        /* bigger than text */
+       /* small spacing */
+  line-height: 1;
+}
+
+</style>
+</head>
+
+<body class="pricing-page">
+
+<header>
+  <div class="header-inner d-flex justify-content-between align-items-center">
+    
+    <h4 class="brand-title" style="margin-left: 40px;">
+  <span class="brand-creator">Creator</span>
+  <span class="brand-pulse">Pulse</span>
+  <span class="brand-heart">	&#10084;</span>
+</h4>
+
+    <a href="/" class="btn btn-outline-secondary btn-sm">
+      ← Back to Dashboard
+    </a>
+
+  </div>
+</header>
+<div class="container py-4">
+
+  <h2 class="fw-bold mb-2">Pricing</h2>
+  <p class="text-secondary mb-4" style="color:black !important">
+    Choose a perfect plan that fits your channel, your money never got wasted— upgrade anytime.
+  </p>
+
+  <div class="row g-3">
+
+    <!-- FREE -->
+    <div class="col-md-4">
+      <div class="p-3 pricing-card h-100">
+
+        <h5 class="fw-bold">Free</h5>
+        <p class="text-muted small">Best for beginners</p>
+        <h3 class="fw-bold">₹0</h3>
+
+        <ul class="mt-2">
+          <li>Channel search & overview</li>
+          <li>Basic analytics</li>
+          <li>Limited charts</li>
+        </ul>
+<br>
+        <button class="btn btn-outline-secondary w-100 mt-2" disabled>
+          Current Plan
+        </button>
+      </div>
+    </div>
+
+    <!-- PRO -->
+    <div class="col-md-4">
+      <div class="p-3 pricing-card h-100">
+
+        <h5 class="fw-bold">Pro</h5>
+        <p class="text-muted small">Creators growing fast</p>
+        <h3 class="fw-bold">₹299 / month</h3>
+
+        <ul class="mt-2">
+          <li>Advanced analytics</li>
+          <li>Daily performance</li>
+          <li>AI recommendations</li>
+          <li>Compare channels</li>
+        </ul>
+
+        <button class="btn w-100 mt-2" style="background-color: #238be0;">
+          Upgrade to Pro
+        </button>
+      </div>
+    </div>
+
+    <!-- ULTIMATE -->
+    <div class="col-md-4">
+      <div class="p-3 pricing-card h-100">
+
+        <h5 class="fw-bold">Ultimate</h5>
+        <p class="text-muted small">Agencies & power users</p>
+        <h3 class="fw-bold">₹499 / month</h3>
+
+        <ul class="mt-2">
+          <li>All AI tools unlocked</li>
+          <li>Priority features</li>
+          <li>Full reports</li>
+          <li>Email support</li>
+        </ul>
+
+        <button class="btn btn-dark w-100 mt-2">
+          Get Ultimate
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © <span id="year"></span> Anil Bitragunta — All Rights Reserved
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>

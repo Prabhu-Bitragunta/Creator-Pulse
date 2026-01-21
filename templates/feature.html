@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>{{ title }} — AI Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/variables.css">
+<link rel="stylesheet" href="/static/css/layout.css">
+<link rel="stylesheet" href="/static/css/components.css">
+<style>
+
+/* ==== AI PAGE BACKGROUND ==== */
+/* .ai-page{
+  background:
+    radial-gradient(circle at top, #fff7ed 0%, transparent 55%),
+    linear-gradient(180deg, #f9fafb 0%, #f1f5f9 60%, #ffffff 100%) !important;
+} */
+/* .ai-page{
+  background:
+    radial-gradient(circle at 20% 15%, rgba(124,58,237,0.28), transparent 45%),
+    radial-gradient(circle at 80% 25%, rgba(236,72,153,0.22), transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(16,185,129,0.20), transparent 55%),
+    linear-gradient(
+      180deg,
+      #eceff5 0%,
+      #e4e8f0 45%,
+      #d9dee8 100%
+    );
+} */
+ /* ================= AI FEATURE LINEAR BACKGROUNDS (UNIQUE COLORS) ================= */
+/* ================= AI FEATURE MEDIUM BACKGROUNDS (NOT TOO BRIGHT / NOT TOO LIGHT) ================= */
+
+.ai-page.bg-default{
+  background: linear-gradient(135deg, #e5e7eb, #f8fafc);
+}
+
+/* Daily Ideas → Muted Coral */
+.ai-page.bg-daily-ideas{
+  background: linear-gradient(
+    135deg,
+    #f2b8a2,
+    #f8e1d8
+  );
+}
+
+/* Title Generator → Muted Violet */
+.ai-page.bg-title{
+  background: linear-gradient(
+    135deg,
+    #b9a6e3,
+    #e2d9f7
+  );
+}
+
+/* Content Generator → Muted Teal */
+.ai-page.bg-content{
+  background: linear-gradient(
+    135deg,
+    #6fbdb5,
+    #ccebe7
+  );
+}
+
+/* Description Generator → Muted Rose */
+.ai-page.bg-description{
+  background: linear-gradient(
+    135deg,
+    #d89aa4,
+    #f1d2d7
+  );
+}
+/* Channel Name Generator → Muted Steel Blue (clean, premium, different from others) */
+.ai-page.bg-channel-names{
+  background: linear-gradient(
+    135deg,
+    #8fa6bf,
+    #d6dee8
+  );
+}
+
+
+
+
+
+
+.page-wrap{
+  background: transparent !important;
+}
+
+
+
+
+header {
+  background: linear-gradient(180deg, #1f2937, #111827) !important;
+  color: #f9fafb !important;
+  border-bottom: none !important;
+  box-shadow: 0 14px 28px rgba(0,0,0,.25);
+}
+footer{
+  background: #1f2937 !important;
+  color: #e5e7eb !important;
+  border-top: none !important;
+  text-align:center;
+  padding:10px 0;
+  position:sticky;
+}
+.page-wrap{
+  max-width: 900px;
+  margin: 30px auto 40px;   /* ↓ reduced */
+  padding-bottom: 20px;
+}
+/* ===== FIXED HEADER ===== */
+header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  height: 70px;
+  padding: 6px 0;
+}
+
+footer{
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+body{
+  padding-top: 72px;
+  padding-bottom: 60px;
+}
+/* .ai-page{
+  background: linear-gradient(
+    180deg,
+    #f8fafc 0%,
+    #eef2ff 50%,
+    #ffffff 100%
+  ) !important;
+} */
+
+
+
+
+
+/* ==== LOADER ==== */
+#loader{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,255,255,.75);
+  z-index:9999;
+}
+
+.loader-card{
+  background:white;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  padding:18px 22px;
+  box-shadow:0 12px 26px rgba(0,0,0,.12);
+}
+/* full-width header layout */
+.header-inner{
+  width: 100%;
+  height: 100%;
+  
+  display: flex;                 /* force flex */
+  justify-content: space-between;
+  align-items: center;           /* true vertical center */
+
+  padding: 0 30px;
+}
+
+textarea.form-control{
+  background: #ffffff;
+  border: 1px solid #c7d2fe;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+/* match index title look */
+.app-title{
+  font-weight: 900;
+  font-size: 22px;
+  color: #ffffff;
+  letter-spacing: .3px;
+}
+/* CLEAN + PREMIUM STYLE */
+.brand-title{
+  white-space: nowrap;
+  font-weight: 900!important;
+}
+
+.brand-creator{
+  color: #ffffff;
+}
+
+.brand-pulse{
+  color:  #facc15;
+  text-shadow: 0 0 10px rgba(255,255,255,.25);
+}
+.brand-heart{
+  color:#f43f5e;          /* nice rose red */
+  font-size: 26px;        /* bigger than text */
+       /* small spacing */
+  line-height: 1;
+}
+
+</style>
+</head>
+<body class="ai-page {{ bg_class }}">
+
+
+<header>
+  <div class="header-inner d-flex justify-content-between align-items-center">
+    <h4 class="brand-title" style="margin-left: 40px;">
+  <span class="brand-creator">Creator</span>
+  <span class="brand-pulse">Pulse</span>
+  <span class="brand-heart">	&#10084;</span>
+</h4>
+
+    <a href="{{ '/' if title == 'Daily Video Ideas' else '/dashboard' }}" class="btn btn-outline-secondary btn-sm">
+
+      ← Back to Dashboard
+    </a>
+
+  </div>
+</header>
+
+
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <div class="mb-3">
+    <span class="badge bg-primary-subtle text-primary badge-pill">
+      AI Tool
+    </span>
+
+    <h2 class="fw-bold mt-2">{{ title }}</h2>
+    <p class="text-secondary">
+      Describe what you want — the AI will generate content instantly.
+    </p>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card-glass mb-3">
+
+    <form method="post" id="aiForm">
+      <label class="form-label fw-semibold" style="color: #facc15;">Context / Prompt</label>
+
+      <textarea name="prompt" rows="4" class="form-control mb-3"
+        placeholder="Type your idea, topic, or request here…">{{ example }}</textarea>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary px-4">
+          ✨ Generate
+        </button>
+
+        <a href="{{ '/' if title == 'Daily Video Ideas' else '/dashboard' }}" class="btn btn-outline-secondary btn-sm">
+          ← Back to dashboard
+        </a>
+      </div>
+    </form>
+  </div>
+
+  {% if result is defined %}
+  <div class="mt-3">
+    <h6 class="fw-bold mb-2">Generated Result</h6>
+
+    <div class="result-box">
+      {{ result }}
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+
+
+<!-- LOADER -->
+<div id="loader" class="d-none">
+  <div class="loader-card d-flex flex-column align-items-center">
+    <div class="spinner-border text-primary"></div>
+    <div class="small mt-2">Generating content…</div>
+  </div>
+</div>
+<footer>
+  © <span id="year"></span> Anil Bitragunta — All Rights Reserved
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+
+<script>
+const form = document.getElementById("aiForm");
+const loader = document.getElementById("loader");
+
+form.addEventListener("submit", () => {
+  loader.classList.remove("d-none");
+});
+</script>
+
+<script src="/static/js/dashboard.js"></script>
+
+</body>
+</html>

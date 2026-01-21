@@ -1,0 +1,693 @@
+/* ================= GLOBAL ================= */
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  font-family: "Poppins", system-ui, Arial, sans-serif;
+  color:#0f172a;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+main{
+  flex:1;
+}
+
+/* ================= PAGE BACKGROUNDS ================= */
+
+.landing-page{
+  background: linear-gradient(180deg, #eef6ff, #ffffff);
+}
+.dashboard-page{
+  position: relative;
+  background: rgba(45, 35, 15, 0.45) !important;  /* lighter warm gold-black */
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  overflow-x: hidden;
+}
+
+
+/* Move glass layer behind */
+.dashboard-page::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 220, 150, 0.28),
+      rgba(255, 220, 150, 0.08),
+      rgba(255, 220, 150, 0.20)
+    ),
+    radial-gradient(
+      circle at 20% 25%,
+      rgba(255, 215, 140, 0.25),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(255, 200, 110, 0.20),
+      transparent 65%
+    );
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+
+.auth-page{
+  background: radial-gradient(80% 60% at 50% 10%, #e8f3ff, #f4f7ff);
+}
+
+
+
+.ai-page{
+  background: linear-gradient(180deg, #f3e8ff, #ffffff);
+}
+
+/* ================= HEADER ================= */
+
+header{
+  background:#ffffff;
+  border-bottom:1px solid #e5e7eb;
+  color:#0f172a;
+}
+
+header h4{
+  font-weight:960px;
+}
+
+header nav a{
+  color:white !important;
+  font-weight:700;
+}
+
+
+header .btn-primary{
+  border-radius:10px;
+}
+
+/* ================= FOOTER ================= */
+
+footer,
+.app-footer{
+  background:#f3f4f6;
+  border-top:1px solid #e5e7eb;
+  color:#4b5563;
+  text-align:center;
+  padding:10px 0;
+  font-size:14px;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn{
+  border-radius:10px;
+  font-weight:600;
+}
+
+.btn-primary{
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color:#111827 !important;
+  border: none;
+  border-radius: 14px;
+  padding: 8px 22px;
+  font-weight: 800;
+  box-shadow: 0 12px 26px rgba(0,0,0,.18);
+  transition: .2s;
+}
+
+.btn-primary:hover{
+  background: linear-gradient(135deg, #fde047, #fbbf24);
+  transform: translateY(-1px);
+}
+
+
+/* ================= INPUTS ================= */
+
+input,
+select,
+textarea{
+  border-radius:10px !important;
+  border:1px solid #d1d5db !important;
+}
+
+
+/* ================= DASHBOARD CARDS ================= */
+
+.card {
+  background: #000 !important;
+  border-radius: 18px !important;
+  border: 2px solid rgba(250, 204, 21, .6) !important;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, .6),
+    0 0 18px rgba(250, 204, 21, .25);
+  color: #f9fafb !important;
+}
+
+
+/* ================= CHARTS ================= */
+
+.chart-box{
+  background:#0f172a;
+  border-radius:16px;
+  border:1px solid #1f2a44;
+  padding:8px;
+}
+.chart-box{
+  min-height: 250px;
+  height: 250px;
+}
+
+.chart-wrap {
+  height: 420px;
+  max-height: 420px;
+  position: relative;
+}
+
+#correlationChart {
+  width: 100% !important;
+  height: 100% !important;
+}
+.trend-card {
+  background: linear-gradient(145deg, rgba(30,41,59,.85), rgba(15,23,42,.85));
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 12px 25px rgba(0,0,0,.35), inset 0 0 25px rgba(255,255,255,.03);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.trend-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.trend-meta {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+.trend-heading {
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  letter-spacing: .5px;
+}
+
+.text-danger {
+  color: #f87171 !important;
+}
+
+.text-success {
+  color: #4ade80 !important;
+}
+#decliningList li,
+#improvingList li {
+  background: rgba(17, 24, 39, .9);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 18px !important;
+
+  padding: 14px 16px;
+
+  margin-bottom: 10px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  height: 105px;       /* ← same height for all */
+}
+
+#decliningList li .video-title,
+#improvingList li .video-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+#decliningList li .video-meta,
+#improvingList li .video-meta {
+  margin-top: 6px;
+  color: #bfc6d1;
+  font-size: 13px;
+}
+
+
+.chart-box {
+  background: linear-gradient(
+    160deg,
+    rgba(15, 23, 42, 0.92),
+    rgba(2, 6, 23, 0.95)
+  );
+
+  border-radius: 14px;
+  padding: 14px;
+
+  border: 1px solid rgba(148,163,184,.25);
+
+  box-shadow:
+    inset 0 0 12px rgba(255,255,255,.02),
+    0 14px 26px rgba(0,0,0,.6);
+
+  backdrop-filter: blur(6px);
+}
+
+
+
+/* ================= VIDEO SCROLLER ================= */
+
+.video-card{
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  transition:.2s;
+}
+
+.video-card:hover{
+  transform:translateY(-3px);
+}
+.video-card {
+  text-decoration: none;
+}
+
+.video-card .title{
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #e5f2ff;
+  text-decoration: none;
+}
+
+.video-card .title:hover{
+  color: #7dd3fc;
+}
+
+
+/* ================= VIEW BUTTONS ================= */
+
+.view-btn{
+  background:#f9fafb;
+  border:1px solid #d1d5db !important;
+}
+
+.view-btn:hover{
+  background:#e5edff;
+}
+
+.active-view-btn{
+  background:#2563eb !important;
+  color:white !important;
+}
+
+/* ================= TABLE ================= */
+
+.table-dark{
+  background:#ffffff !important;
+  color:#111827;
+}
+
+/* ================= LOGIN ================= */
+
+.wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  max-width:1200px;
+  margin:auto;
+}
+
+.box{
+  background:white;
+  border:1px solid #e5e7eb;
+  border-radius:18px;
+  box-shadow:0 10px 24px rgba(0,0,0,.06);
+  padding:24px;
+}
+
+/* ================= AI TOOL ================= */
+
+.card-glass{
+  background: linear-gradient(
+    160deg,
+    rgba(15, 23, 42, 0.92),
+    rgba(2, 6, 23, 0.95)
+  );
+
+  border-radius: 14px;
+  padding: 16px;
+
+  border: 3px solid rgba(250,204,21,0.65);
+
+  box-shadow:
+    inset 0 0 12px rgba(255,255,255,.02),
+    0 14px 26px rgba(0,0,0,.6);
+
+  backdrop-filter: blur(6px);
+}
+.card-glass,
+.card-glass label,
+.card-glass h6,
+.card-glass p,
+.result-box{
+  color: #e5e7eb;
+}
+
+
+
+
+.result-box{
+  background: linear-gradient(
+    160deg,
+    rgba(15, 23, 42, 0.92),
+    rgba(2, 6, 23, 0.95)
+  );
+
+  color: #e5e7eb;
+
+  border-radius: 14px;
+  padding: 16px;
+
+  border: 3px solid rgba(250,204,21,0.7);
+
+  box-shadow:
+    inset 0 0 12px rgba(255,255,255,.02),
+    0 14px 26px rgba(0,0,0,.6);
+
+  backdrop-filter: blur(6px);
+
+  max-height: 420px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+
+/* ===== RESULT PLACEHOLDER (before content) ===== */
+.result-box:empty::before{
+  content: "Results will appear here";
+  color: rgba(250,204,21,.55);
+}
+
+
+.card-glass::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  pointer-events: none;
+
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+}
+
+
+/* ===== SCROLLBAR (premium) ===== */
+.result-box::-webkit-scrollbar{
+  width: 6px;
+}
+.result-box::-webkit-scrollbar-thumb{
+  background: rgba(250,204,21,.35);
+  border-radius: 6px;
+}
+
+
+
+/* ================= PRICING ================= */
+
+.pricing-card{
+  border-radius:18px;
+  border:1px solid #e5e7eb;
+  box-shadow:0 18px 35px rgba(0,0,0,.06);
+  transition:.2s;
+}
+
+.pricing-card:hover{
+  transform:translateY(-4px);
+}
+/* ---------- LANDING PAGE FIX ---------- */
+
+.landing-page .hero{
+  max-width: 900px;
+  margin: 50px auto;
+  text-align: center;
+  padding: 0 18px;
+}
+
+.landing-page .hero h1{
+  font-size: 38px;
+  font-weight: 900;
+}
+
+.landing-page .hero p{
+  max-width: 720px;
+  margin: 10px auto 20px;
+}
+
+/* bullet list alignment */
+.landing-page .hero ul{
+  max-width: 600px;
+  margin: 15px auto;
+  text-align: left;
+}
+
+/* search area centered */
+.landing-page .hero .search-row,
+.landing-page .hero .input-group{
+  max-width: 650px;
+  margin: 20px auto;
+}
+/* --- Center feature list on landing page --- */
+
+.landing-page .hero ul{
+  list-style-position: inside;
+  text-align: center;
+  padding: 0;
+  margin: 18px auto;
+}
+
+.landing-page .hero ul li{
+  display: block;
+  margin: 6px 0;
+}
+/* ---- LOGIN HEADER SIZE FIX ---- */
+
+.auth-page header{
+  padding: 10px 0;
+  min-height: 55px;
+}
+
+.auth-page header .container{
+  align-items: center;
+}
+/* ===== BETTER LOGIN LAYOUT SPACING ===== */
+
+/* more breathing space under header */
+.auth-page .wrapper{
+  margin-top: 70px;
+  gap: 90px;   /* more gap between text + card */
+}
+
+/* make login card wider + taller */
+.auth-page .box{
+  width: 460px;
+  min-height: 420px;
+  padding: 26px 26px;
+}
+
+/* make Google / Inputs feel bigger */
+.auth-page input,
+.auth-page .google-btn{
+  height: 46px;
+  font-size: 15px;
+}
+
+.auth-page .google-btn{
+  font-weight: 600;
+}
+
+/* align text block better */
+.auth-page .content{
+  max-width: 520px;
+  padding-left: 10px;
+}
+/* FINAL — FORCE KPI COLORS */
+
+/* ================= STRONG VISUAL SEPARATION ================= */
+
+/* HEADER — bold dark gradient */
+header {
+  background: linear-gradient(180deg, #1f2937, #111827) !important;
+  color: #f9fafb !important;
+  border-bottom: none !important;
+  box-shadow: 0 14px 28px rgba(0,0,0,.25);
+}
+
+header h4 {
+  color: #ffffff !important;
+}
+
+header nav a {
+  color: black !important;
+}
+
+header nav a:hover {
+  color:white !important;
+}
+
+/* BODY — light clear workspace */
+/* body,
+.dashboard-page,
+.landing-page,
+.auth-page,
+.ai-page {
+  background: linear-gradient(180deg, #f3f4f6, #ffffff) !important;
+} */
+
+/* CARDS POP MORE */
+
+
+/* FOOTER — darker gray band */
+footer,
+.app-footer {
+  background: #1f2937 !important;
+  color: #e5e7eb !important;
+  border-top: none !important;
+}
+/* ================= NAV BAR STRONG STYLE ================= */
+
+nav {
+  background: linear-gradient(90deg, #b9c90c, #df736b) !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  
+}
+
+/* nav links */
+nav a {
+  color: #f9fafb !important;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #ffffff !important;
+  text-decoration: underline;
+}
+
+/* spacing + feel */
+nav .d-flex.gap-4 {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+/* FORCE KPI COLORS — nothing should override */
+/* === FINAL KPI STYLE (OVERRIDES EVERYTHING) === */
+#kpiSection .kpi-card{
+  background: #0f172a !important;
+  color: #f9fafb !important;
+  border-radius: 18px;
+  padding: 14px 18px;
+
+  border: 3px solid #d4af37 !important;
+
+  box-shadow: 0 15px 25px rgba(0,0,0,.25);
+  transition: .15s ease;
+}
+
+#kpiSection .kpi-card:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 22px 35px rgba(0,0,0,.35);
+}
+
+#kpiSection .kpi-title{
+  font-size: 13px;
+  font-weight: 700;
+  color: #facc15 !important;
+}
+.video-card{
+  background: linear-gradient(180deg, rgba(15,23,42,.9), rgba(10,15,25,.9));
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+
+
+#kpiSection .kpi-value{
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.video-card{
+  background: radial-gradient(120% 120% at top, rgba(255,215,0,.08), transparent), 
+              rgba(15,23,42,.92)!important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:0 10px 35px rgba(0,0,0,.45) !important;
+}
+
+.video-card {
+  text-decoration: none;
+}
+
+.video-card .title{
+  color:#e8f3ff;
+  font-weight:600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.video-card:hover .title{
+  color:#38bdf8;
+}
+.video-scroll::-webkit-scrollbar{
+  height: 7px;
+}
+
+.video-scroll::-webkit-scrollbar-thumb{
+  background: rgba(255,255,255,.35);
+  border-radius: 10px;
+}
+
+.video-scroll::-webkit-scrollbar-thumb:hover{
+  background: rgba(255,255,255,.55);
+}
+
+.video-scroll::-webkit-scrollbar-track{
+  background: rgba(255,255,255,.05);
+}
+.compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: rgba(8, 12, 25, 0.85);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 14px 18px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.compare-table thead th {
+  background: rgba(255, 212, 0, 0.15);
+  color: #ffd400;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(255, 212, 0, 0.4);
+}
+
+.compare-table td:not(:last-child),
+.compare-table th:not(:last-child) {
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.compare-table tr:last-child td {
+  border-bottom: none;
+}
+
+.winner { color: #22c55e; font-weight: 600; }
+.loser  { color: #ef4444; }
+.tie    { color: #facc15; }
