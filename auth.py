@@ -1,15 +1,32 @@
+import os
 from flask import Blueprint, session, redirect, request, url_for
 from google_auth_oauthlib.flow import Flow
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from google.auth.transport.requests import Request
-import os
 
 auth = Blueprint("auth", __name__)
 
-os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"
+# Allow insecure transport only for local development
+if os.environ.get("FLASK_ENV") == "development":
+    os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"
 
-GOOGLE_CLIENT_SECRETS_FILE = os.path.join("app_secrets", "client_secret.json")
+# Read Google OAuth secrets from environment variables
+GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID")
+GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET")
+
+if not GOOGLE_CLIENT_ID or not GOOGLE_CLIENT_SECRET:
+    raise RuntimeError("Missing GOOGLE_CLIENT_ID or GOOGLE_CLIENT_SECRET in environment variables")
+
+GOOGLE_CLIENT_CONFIG = {
+    "web": {
+        "client_id": GOOGLE_CLIENT_ID,
+        "client_secret": GOOGLE_CLIENT_SECRET,
+        "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+        "token_uri": "https://oauth2.googleapis.com/token",
+        "redirect_uris": []
+    }
+}
 
 SCOPES = [
     "openid",
@@ -30,11 +47,11 @@ def creds_to_dict(creds):
     }
 
 
-# ---------------- LOGIN ----------------
+# ---------------- GOOGLE LOGIN ----------------
 @auth.route("/google-login")
 def login():
-    flow = Flow.from_client_secrets_file(
-        GOOGLE_CLIENT_SECRETS_FILE,
+    flow = Flow.from_client_config(
+        GOOGLE_CLIENT_CONFIG,
         scopes=SCOPES,
         redirect_uri=url_for("auth.callback", _external=True)
     )
@@ -49,13 +66,13 @@ def login():
     return redirect(authorization_url)
 
 
-# ---------------- CALLBACK ----------------
+# ---------------- GOOGLE CALLBACK ----------------
 @auth.route("/auth/callback")
 def callback():
     state = session.get("state")
 
-    flow = Flow.from_client_secrets_file(
-        GOOGLE_CLIENT_SECRETS_FILE,
+    flow = Flow.from_client_config(
+        GOOGLE_CLIENT_CONFIG,
         scopes=SCOPES,
         state=state,
         redirect_uri=url_for("auth.callback", _external=True)
